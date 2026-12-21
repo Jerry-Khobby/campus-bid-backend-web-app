@@ -670,7 +670,6 @@ export class UserService {
   if (!user) {
     user = await this.userModel.create({
       email,
-      password: null,
       authProvider: 'google',
       isVerified: true,
       oauth: { googleId: googleUser.googleId },

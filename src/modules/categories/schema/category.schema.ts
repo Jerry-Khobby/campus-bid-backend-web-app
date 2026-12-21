@@ -34,9 +34,8 @@ function toSlug(name: string): string {
 // Must run in the "validate" phase, not "save" — Mongoose validates required
 // fields (including slug) before pre("save") hooks ever run, so setting it
 // there would always be one step too late.
-CategorySchema.pre("validate", function (next) {
+CategorySchema.pre("validate", function () {
   if (this.isModified("name")) {
     this.slug = toSlug(this.name);
   }
-  next();
 });

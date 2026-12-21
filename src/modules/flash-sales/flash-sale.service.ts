@@ -9,7 +9,7 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model, Types } from 'mongoose';
+import { QueryFilter, Model, Types } from 'mongoose';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { ProductsService } from '../products/products.service';
 import type { Cache } from 'cache-manager';
@@ -229,7 +229,7 @@ export class FlashSaleService {
     return saleBeforeBid;
   }
 
-  private buildOpenForBidFilter(flashSaleId: string, bid: Bid): FilterQuery<FlashSaleDocument> {
+  private buildOpenForBidFilter(flashSaleId: string, bid: Bid): QueryFilter<FlashSaleDocument> {
     return {
       _id: flashSaleId,
       status: FlashSaleStatus.ACTIVE,

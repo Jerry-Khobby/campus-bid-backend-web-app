@@ -199,13 +199,12 @@ export const OrderSchema = SchemaFactory.createForClass(Order);
 // document is constructed, since a required field can't be filled in here:
 // Mongoose runs validation before 'save' hooks, so a pre('save') hook is too
 // late to satisfy `required: true`.
-OrderSchema.pre('save', function (next) {
+OrderSchema.pre('save', function () {
   if (!this.orderNumber) {
     const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const unique = uuidv4().split('-')[0];
     this.orderNumber = `ORD-${date}-${unique}`;
   }
-  next();
 });
 
 // Indexes
